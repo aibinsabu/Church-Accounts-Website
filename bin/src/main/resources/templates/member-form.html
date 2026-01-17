@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+
+<head>
+    <title>Add Member</title>
+</head>
+
+<body>
+
+    <div th:fragment="content">
+
+        <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <h2>Add New Member</h2>
+
+            <form th:action="@{/members/save}" th:object="${member}" method="post">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" th:field="*{name}" required placeholder="e.g. John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" th:field="*{phoneNumber}" placeholder="(Optional)">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" th:field="*{email}" placeholder="(Optional)">
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button type="submit" class="btn">Save Member</button>
+                    <a th:href="@{/members}" class="btn btn-secondary" style="margin-left: 10px;">Cancel</a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

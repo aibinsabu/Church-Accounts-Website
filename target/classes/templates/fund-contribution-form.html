@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('New Contribution', ~{::section})}">
+<section>
+    <h2>New Fund Contribution</h2>
+    <form th:action="@{/funds/contributions/save}" th:object="${contribution}" method="post" class="form-container">
+        <div class="form-group">
+            <label>Member</label>
+            <select th:field="*{member}" required>
+                <option th:each="m : ${members}" th:value="${m.id}" th:text="${m.name}"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Fund</label>
+            <select th:field="*{fund}" required>
+                <option th:each="f : ${funds}" th:value="${f.id}" th:text="${f.name}"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" step="0.01" th:field="*{amount}" required />
+        </div>
+        <div class="form-group">
+            <label>Date</label>
+            <input type="date" th:field="*{date}" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Save Contribution</button>
+    </form>
+</section>
+
+</html>

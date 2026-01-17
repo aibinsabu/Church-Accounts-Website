@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Reports', ~{::section})}">
+<section>
+    <h2>Financial Reports</h2>
+
+    <div class="card-grid">
+        <div class="card" style="text-align:center;">
+            <h3>Transaction History</h3>
+            <p>Download complete transaction history in Excel format.</p>
+            <a th:href="@{/reports/export/excel}" class="btn btn-primary">Download Excel</a>
+        </div>
+
+        <div class="card" style="text-align:center;">
+            <h3>Summary Report</h3>
+            <p>View Income vs Expense summary (Coming Soon).</p>
+            <button class="btn btn-secondary" disabled>View Summary</button>
+        </div>
+    </div>
+</section>
+
+</html>

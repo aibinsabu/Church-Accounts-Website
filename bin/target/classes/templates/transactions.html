@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+
+<head>
+    <title>Transactions</title>
+</head>
+
+<body>
+
+    <div th:fragment="content">
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>Financial Transactions</h2>
+                <a th:href="@{/transactions/add}" class="btn">+ Record Transaction</a>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Member</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="t : ${transactions}">
+                        <td th:text="${t.date}"></td>
+                        <td th:text="${t.category.name}"></td>
+                        <td>
+                            <span th:text="${t.category.type}"
+                                style="font-size: 0.8em; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.1);">
+                            </span>
+                        </td>
+                        <td th:text="${t.member != null} ? ${t.member.name} : '-'"></td>
+                        <td th:text="${t.description}"></td>
+                        <td th:text="${'$' + t.amount}"
+                            th:class="${t.category.type.name() == 'INCOME'} ? 'positive' : 'negative'"
+                            style="font-weight: bold;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

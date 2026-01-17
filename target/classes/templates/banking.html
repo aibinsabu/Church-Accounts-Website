@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Banking', ~{::section})}">
+<section>
+    <h2>Banking & Funds</h2>
+
+    <div class="actions">
+        <a th:href="@{/banking/accounts/add}" class="btn btn-primary">Add Bank Account</a>
+        <a th:href="@{/banking/fds/add}" class="btn btn-secondary">New Fixed Deposit</a>
+    </div>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Bank Accounts</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Bank Name</th>
+                        <th>Account Number</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="acc : ${bankAccounts}">
+                        <td th:text="${acc.bankName}">Bank</td>
+                        <td th:text="${acc.accountNumber}">1234</td>
+                        <td th:text="${'₹' + acc.balance}">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Fixed Deposits</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>FD Number</th>
+                        <th>Amount</th>
+                        <th>Maturity Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="fd : ${fixedDeposits}">
+                        <td th:text="${fd.fdNumber}">FD-001</td>
+                        <td th:text="${'₹' + fd.amount}">10000</td>
+                        <td th:text="${fd.maturityDate}">2026-01-01</td>
+                        <td th:text="${fd.status}">ACTIVE</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Create Fund', ~{::section})}">
+<section>
+    <h2>Create New Fund</h2>
+    <form th:action="@{/funds/save}" th:object="${fund}" method="post" class="form-container">
+        <div class="form-group">
+            <label>Fund Name</label>
+            <input type="text" th:field="*{name}" required />
+        </div>
+        <div class="form-group">
+            <label>Fund Type</label>
+            <select th:field="*{type}">
+                <option value="THRIFT">Thrift</option>
+                <option value="MONTHLY_SUBSCRIPTION">Monthly Subscription</option>
+                <option value="BUILDING_FUND">Building Fund</option>
+                <option value="OTHER">Other</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Fund</button>
+    </form>
+</section>
+
+</html>
